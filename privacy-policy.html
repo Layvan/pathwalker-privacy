@@ -31,12 +31,12 @@
 </head>
 <body>
   <h1>Pathwalker Privacy Policy</h1>
-  <p class="effective">Effective November 24, 2026</p>
-  <div class="summary">Pathwalker keeps your data on your phone and makes zero outbound network connections in production. There are no accounts, no advertising, no analytics, no in-app purchases, and no servers that receive your steps, walks, or location.</div>
+  <p class="effective">Effective December 6, 2026</p>
+  <div class="summary">Pathwalker makes zero outbound internet connections in production and operates zero developer or third-party servers. There are no accounts, no advertising, no analytics, and no in-app purchases or billing — your progress stays on your devices unless you sync with your own paired watch, use system backup/transfer to your own account or new phone, or export a save file yourself.</div>
     <section>
       <h2>The short version</h2>
-      <p>Pathwalker reads your step count and, during a walk you start yourself, your location. All of it is stored on your device and used only to move your walker along your chosen journey.</p>
-      <p>None of it is transmitted to us or to anyone else. We do not operate a server that receives your health or location data, because the app does not send it anywhere.</p>
+      <p>Pathwalker reads your step count and, during a walk you start yourself, your location. All of it is processed locally on your device and used only to move your walker along your chosen journey and tend your cottage.</p>
+      <p>None of your health, walking, or location data is ever sent to us or to any third party. We do not operate any backend server, cloud database, analytics pipeline, or crash-reporting service.</p>
     </section>
     <section>
       <h2>Health and fitness data</h2>
@@ -48,56 +48,65 @@
       </ul>    </section>
     <section>
       <h2>How your step data is used</h2>
-      <p>Step counts are converted into journey miles and stored on your device, alongside your walk history and journey progress. This processing happens entirely on your phone.</p>
-      <p>Your health data is never used for advertising, never sold, never shared with third parties, and never transmitted off your device by Pathwalker. It is not used to build a profile of you, and it is not combined with data from any other source.</p>
-      <p>You can revoke Pathwalker's access at any time in Health Connect (Android) or the Health app (iOS). The app will continue to work; it simply stops advancing your journey.</p>
+      <p>Step counts are converted into journey miles and stored locally on your device alongside your walk history and journey progress. This calculation happens entirely on your device.</p>
+      <p>Your health data is never used for advertising, never sold, never shared with third parties, and never sent to any developer server. It is not used to build a marketing profile of you, and it is not combined with data from external brokers or ad networks.</p>
+      <p>You can revoke Pathwalker's access at any time in Health Connect (Android) or the Health app (iOS). The app will continue to work; it simply stops reading new steps from that provider.</p>
     </section>
     <section>
       <h2>Location</h2>
-      <p>If you start a walk in the app, Pathwalker uses your location to measure the distance you cover, including while the app is in the background so a walk is not cut short when your screen locks. A notification is shown for the duration, as Android requires.</p>
-      <p>Location is used to calculate distance and is stored on your device as part of that walk's record. It is not transmitted anywhere, and no location history is built beyond the walks you choose to record.</p>
+      <p>If you start a walk in the app, Pathwalker uses your location to measure the distance you cover, including while the app is in the background so a walk is not cut short when your screen locks. A persistent notification is shown for the duration, as Android requires.</p>
+      <p>During an active walk, only the latest single GPS checkpoint is held temporarily on your device to calculate incremental distance, and it is cleared as soon as the walk finishes. Completed walk records store distance, steps, duration, and date — raw GPS coordinates are excluded from save files and are never sent to us or any third party.</p>
       <p>Passive step tracking does not use location at all. If you never start a walk, Pathwalker never requests your position.</p>
     </section>
+    <section>
+      <h2>Watch sync, system backups, and save files</h2>
+      <p>While Pathwalker never sends data to us or to third parties, your progress can move between your own devices or storage under your control in three ways:</p>
+      <ul>
+        <li>Paired Wear OS Watch Sync: If you use a paired Wear OS watch with Pathwalker installed, your active journey summary, daily steps, distance, and traveler sprite sync locally between your phone and your watch via Android's Wearable Data Layer.</li>
+        <li>System Backup &amp; Phone-to-Phone Transfer: On Android, if you have Google Backup enabled in system settings or perform a direct device-to-device transfer when setting up a new phone, Android backs up and restores your local journey database and cottage progress to your own account or new device.</li>
+        <li>Save File Export (Save a copy): Under Settings → Data, you can export a portable .json save file via your device's share sheet or load one back; nothing is exported unless you tap Save a copy yourself, and raw GPS coordinates are excluded from save files.</li>
+      </ul>    </section>
     <section>
       <h2>What we do not do</h2>
       <p>To be unambiguous, Pathwalker does not:</p>
       <ul>
-        <li>Require or offer an account, login, or email address.</li>
+        <li>Require or offer an account, login, or email registration.</li>
         <li>Contain advertising, ad SDKs, or advertising identifiers.</li>
-        <li>Contain analytics or behavioural tracking of any kind.</li>
-        <li>Sell, rent, or share your personal information with third parties.</li>
-        <li>Transmit your steps, walks, location, or health data off your device.</li>
+        <li>Contain analytics, telemetry, or behavioural tracking of any kind.</li>
+        <li>Contain in-app purchases, subscriptions, paywalls, or billing SDKs.</li>
+        <li>Sell, rent, or share your personal, health, or location information with third parties, or transmit it to any developer server.</li>
       </ul>    </section>
     <section>
       <h2>Network connections</h2>
-      <p>Production builds of Pathwalker operate with a 100% zero-outbound-network posture. Over-the-air update checks (expo-updates) are disabled in production, so the app never contacts external servers on launch or in the background; software updates are delivered solely through Google Play or your device's app store.</p>
+      <p>Production builds of Pathwalker operate with a 100% zero-outbound-internet posture. Over-the-air update checks (expo-updates) are disabled in production, so the app itself never opens outbound internet connections on launch or in the background; software updates are delivered solely through Google Play or your device's app store.</p>
       <p>Pathwalker's periodic background step sync on Android is scheduled with NetworkType.NOT_REQUIRED, so passive step syncing, journey progress, milestone notifications, and the home-screen widget work 100% offline — including on trails without cell coverage or in airplane mode — without requiring or opening a network connection.</p>
     </section>
     <section>
       <h2>Free edition — no purchases or billing</h2>
       <p>Pathwalker is completely free. Every route, Waystation ride, care parcel, and cottage keepsake is included at no cost, with no in-app purchases, subscriptions, paywalls, or billing SDKs.</p>
-      <p>All Waystation stable provisions and cottage keepsakes are stored locally on your device alongside your journey progress, and nothing is transmitted off your phone.</p>
+      <p>All Waystation stable provisions and cottage keepsakes are stored locally on your device alongside your journey progress (and included in your own system backups or Save a copy exports if you use them), never on a developer server.</p>
     </section>
     <section>
       <h2>Diagnostics and crash logs</h2>
-      <p>When Pathwalker encounters an error, it records a diagnostic entry — the error message and where it occurred — on your device so problems can be identified. These logs are stored locally and are not sent anywhere automatically.</p>
+      <p>When Pathwalker encounters an error, it records a diagnostic entry — the error message and where it occurred — locally on your device so problems can be identified. Diagnostic logs are excluded from portable save files and are never sent anywhere automatically.</p>
       <p>You can view them under Settings, and you may choose to share one with us to report a problem. That only happens when you explicitly choose to share it. Diagnostic entries deliberately exclude your step counts, location, and walk history.</p>
     </section>
     <section>
       <h2>Your control over your data</h2>
-      <p>Because everything is stored locally, you have direct control over all of it:</p>
+      <p>Because your data lives on your own devices rather than our servers, you have direct control over all of it:</p>
       <ul>
-        <li>Settings → Reset All Progress cleanly erases your local walking history, journey progress, traveler, cottage memory and workshop crafts, achievements, and claimed Waystation progress from the device in the Free Edition.</li>
-        <li>Uninstalling Pathwalker removes all local app data from your device.</li>
+        <li>Settings → Data → Save a copy / Load a save lets you export a portable backup file whenever you want or restore one onto your phone.</li>
+        <li>Settings → Reset All Progress cleanly erases your local walking history, journey progress, traveler, cottage memory and workshop crafts, achievements, claimed Waystation progress, and paired watch state.</li>
+        <li>Android system settings let you disable cloud backup for your device at any time, and uninstalling Pathwalker removes all local app data from your device.</li>
         <li>Revoking permissions in Health Connect, Apple Health, or Android settings stops any further step or location reads immediately.</li>
       </ul>    </section>
     <section>
       <h2>Children</h2>
-      <p>Pathwalker is not directed at children under 13, and we do not knowingly collect personal information from them. Since the app collects no data to a server, there is nothing for us to hold or delete on request; removing the app removes the data.</p>
+      <p>Pathwalker is not directed at children under 13, and we do not knowingly collect personal information from them. Because we operate no servers and collect no data remotely, there is nothing held by us to access or delete on request; resetting or uninstalling the app removes local data from the device.</p>
     </section>
     <section>
       <h2>Changes to this policy</h2>
-      <p>If this policy changes materially, the updated version will ship with the app and the effective date above will change. Because the app stores nothing remotely, changes cannot apply retroactively to data we hold — we hold none.</p>
+      <p>If this policy changes materially, the updated version will ship with the app and the effective date above will change. Because we hold no user data on any server, changes cannot apply retroactively to developer-held records.</p>
     </section>
     <section>
       <h2>Contact</h2>
